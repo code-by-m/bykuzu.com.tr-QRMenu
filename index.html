@@ -1,0 +1,156 @@
+﻿<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+
+    <meta
+      name="description"
+      content="Geleneksel lezzetlerin modern sunumu. Denizli Kuzu Tandır ve eşsiz tatlar."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+
+    <link rel="stylesheet" href="css/style.css?v=2.3" />
+
+    <script>
+      window.selectLanguage = function (lang) {
+        localStorage.setItem("selectedLanguage", lang);
+        const splash = document.getElementById("lang-splash");
+        if (splash) {
+          document.body.style.overflow = "hidden";
+
+          splash.style.opacity = "0";
+          splash.style.pointerEvents = "none"; // Tıklamaları hemen engelle
+
+          setTimeout(() => {
+            splash.style.display = "none";
+            document.body.style.overflow = "";
+          }, 500);
+        }
+        if (window.App && typeof window.App.setLanguage === "function") {
+          window.App.setLanguage(lang);
+          window.App.hideSplash(); // App.js içindeki hideSplash daha kapsamlı (render vs.)
+        } else {
+          document.body.dataset.pendingLang = lang;
+        }
+      };
+    </script>
+
+    <link
+      id="favicon-link"
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>"
+    />
+  </head>
+  <body data-branch="beykoz">
+    <div id="lang-splash">
+      <div class="splash-content">
+        <div class="splash-logo">
+          <span class="brand-prefix">by</span>
+          <span class="brand-name brand-main">Kuzu</span>
+        </div>
+        <p>Lütfen bir dil seçiniz / Please select a language</p>
+        <div class="splash-buttons">
+          <button
+            class="splash-btn"
+            onclick="selectLanguage('tr')"
+            data-lang="tr"
+          >
+            🇹🇷 TÜRKÇE
+          </button>
+          <button
+            class="splash-btn"
+            onclick="selectLanguage('en')"
+            data-lang="en"
+          >
+            🇬🇧 ENGLISH
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <header id="main-header" style="display: none">
+      <div class="container header-inner">
+        <div class="logo">
+          <span class="brand-prefix">by</span>
+          <span class="brand-name brand-main">Kuzu</span>
+        </div>
+        <div class="header-controls">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Toggle Theme"
+          >
+            <span class="icon-sun">☀️</span>
+            <span class="icon-moon" style="display: none">🌙</span>
+          </button>
+          <div class="lang-switcher">
+            <button class="lang-toggle" data-lang="tr">TR</button>
+            <button class="lang-toggle" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" style="display: none">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 id="welcome-title"></h1>
+        <div class="divider"></div>
+        <p id="welcome-subtitle"></p>
+      </div>
+    </section>
+
+    <main class="container main-content" style="display: none">
+      <div id="menu-container">
+        <div class="loading-spinner"></div>
+      </div>
+    </main>
+
+    <footer id="main-footer" class="site-footer" style="display: none"></footer>
+
+    <div id="product-modal" class="product-modal">
+      <div class="product-modal-backdrop"></div>
+      <div class="product-modal-content">
+        <button class="product-modal-close" aria-label="Close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        <div class="product-modal-body">
+          <div class="product-modal-image-container">
+            <img src="" alt="Product Image" id="pm-image" />
+          </div>
+          <div class="product-modal-image-note" id="pm-image-note"></div>
+          <div class="product-modal-info">
+            <h2 id="pm-title"></h2>
+            <div class="product-modal-tags" id="pm-tags"></div>
+            <p class="product-modal-desc" id="pm-desc"></p>
+            <div class="product-modal-footer">
+              <div class="product-modal-price" id="pm-price"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/supabase.js?v=20260108"></script>
+    <script src="js/auth.js?v=20260108"></script>
+    <script src="js/crud.js?v=20260108"></script>
+    <script src="js/ui.js?v=20260108"></script>
+
+    <script src="https://cdn.jsdelivr.net/gh/code-by-m/codebym-footer/footer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+﻿<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yetkisiz</title>
+    <link id="favicon-link" rel="icon" href="/favicon.ico" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c0c0c;
+        --card: rgba(17, 17, 17, 0.86);
+        --text: #f4f1e8;
+        --muted: rgba(244, 241, 232, 0.68);
+        --accent: #c5a059;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(197, 160, 89, 0.12),
+            transparent 55%
+          ),
+          var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+      .card {
+        width: min(640px, 92vw);
+        padding: 36px 28px;
+        border-radius: 18px;
+        background: var(--card);
+        border: 1px solid rgba(197, 160, 89, 0.25);
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      }
+      .code {
+        font-size: 72px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin: 0 0 8px;
+        color: var(--accent);
+      }
+      .title {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0 0 12px;
+      }
+      .subtitle {
+        font-size: 15px;
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+      .actions {
+        display: inline-flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid rgba(197, 160, 89, 0.45);
+        background: rgba(197, 160, 89, 0.12);
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        background: rgba(197, 160, 89, 0.22);
+      }
+      .btn.secondary {
+        border-color: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .btn.secondary:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="code">401</div>
+      <h1 class="title">Yetkisiz</h1>
+      <p class="subtitle">Bu sayfayi goruntulemek icin giris yapmalisin.</p>
+      <div class="actions">
+        <a class="btn" href="/">Ana sayfa</a>
+        <a class="btn secondary" href="https://bykuzu.com.tr/">Sube secimi</a>
+      </div>
+    </div>
+    <script>
+      (function () {
+        try {
+          const raw = localStorage.getItem("gourmet_data");
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          const url = data && data.settings && data.settings.faviconUrl;
+          if (url) {
+            const link = document.getElementById("favicon-link");
+            if (link) link.href = url;
+          }
+        } catch (err) {}
+      })();
+    </script>
+  </body>
+</html>
