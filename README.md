@@ -1,4 +1,10 @@
-﻿# ByKuzu QR Menu
+<p align="center">
+  <a href="https://www.instagram.com/codebym_" target="_blank">
+    <img src="https://img.shields.io/badge/Built%20by-Codebym-00bcd4?style=for-the-badge" alt="Built by Codebym">
+  </a>
+</p>
+
+ # By Kuzu QR Menu
 
 **Language:**  
 [English](#english) | [Türkçe](#türkçe)
@@ -190,3 +196,9 @@ Copyright (c) 2026 CodeByM
 Ticari kullanım ve lisanslama için **CodeByM** ile iletişime geçilmelidir.
 
 Detaylar için `LICENSE` dosyasına bakınız.
+
+---
+
+<p align="center">
+  Designed & Built by <strong><a href="https://www.instagram.com/codebym_" target="_blank">Codebym</a></strong>
+</p>
